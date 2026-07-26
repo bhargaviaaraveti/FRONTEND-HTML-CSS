@@ -7,7 +7,7 @@ html{
     scroll-behavior: smooth;
 }
 :root{
-    --primary-color:red;
+    --primary-color:rgb(88, 139, 240);
     --second-color:rgb(231, 216, 9);
     --dark-color:rgb(9, 9, 14);
     --light-color:pink;
@@ -45,16 +45,6 @@ header{
     font-weight: bold;
     color: var(--primary-color);
 }
-.location{
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    cursor: pointer;
-}
-.location::before{
-    content: "📍";
-    font-size: 1.2rem;
-}
 .search-bar{
     flex: 1;
     max-width: 400px;
@@ -77,21 +67,27 @@ display: flex;
 align-items: center;
 gap: 1rem;
 }
-.cart-icon{
+.notification-icon,.profile-icon{
+text-decoration: none;
 opacity: 1;
 position: relative;
 padding: 0.5rem;
 background-color: var(--primary-color);
 color: var(--white);
-border-radius: var(--border-radius);
+border-radius:50%;
 cursor: pointer;
 transition: background-color 0.3s;
+position:relative;
+
 }
 
-.cart-icon:hover{
+.notification-icon:hover{
     opacity: 0.8;
 }
-.cart-count{
+.profile-icon:hover{
+    opacity: 0.8;
+}
+.notification-count{
     position:absolute;
     top: -8px;
     right: -8px;
@@ -109,7 +105,7 @@ transition: background-color 0.3s;
 .hero-section{
     background-color: var(--primary-color);
     color: var(--white);
-    padding: 4rem;
+    padding: 4rem 0;
     text-align: center;
 }
 .hero{
@@ -141,7 +137,7 @@ transition: background-color 0.3s;
     transform:translatey(-3px);
     box-shadow:0 5px 15px gray;
 }
-.categories{
+.stories{
     padding: 4rem 0;
     background-color: var(--white);
 }
@@ -156,12 +152,12 @@ transition: background-color 0.3s;
     text-align: center;
     color: var(--dark-color);
 }
-.grid-container{
+.grid-stories{
     display: grid;
     column-gap: 1rem;
     grid-template-columns: repeat(auto-fit,minmax(200px,1fr));
 }
-.category-card{
+.story-card{
     background: var(--white);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
@@ -172,36 +168,33 @@ transition: background-color 0.3s;
     transform 0.3s,
     box-shadow 0.3s;
 }
-.category-card:hover{
+.story-card:hover{
     transform: translatey(-5px);
     box-shadow: 0 2px 10px rgb(65, 63, 63);
 }
-.category-img img{
-    width: 100%;
-    height: 200px;
+.story-img img{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 5px solid blue;
     object-fit: cover;
     margin-bottom: 1rem;
 }
-.category-card h3{
+.story-card h3{
     margin-bottom: 0.5rem;
     color: var(--dark-color);
     font-weight: bold;
 }
-.category-card p{
-    margin-bottom: 0.1rem;
-    color: var(--dark-color);
-}
-
-.restaurants{
-    padding: 4rem 0;
+.feed{
+    padding: 2rem 0 4rem;
     background: var(--white);
 }
-.grid-restaurants{
+.grid-feed{
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
     gap: 2rem;
 }
-.restaurant-card{
+.post-card{
     background: var(--white);
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
@@ -211,95 +204,101 @@ transition: background-color 0.3s;
     box-shadow 0.3s;
     cursor: pointer;
 }
-.restaurant-card:hover{
+.post-card:hover{
     transform: translateY(-5px);
     box-shadow: 0 2px 10px rgb(65, 63, 63);
 }
-.restaurant-img img{
+.post-img img{
     width: 100%;
     height: 300px;
     object-fit: cover;
 }
-.restaurant-info{
+.post-info{
     padding: 1.5rem;
 }
-.restaurant-name{
+.user-name{
     font-size: 1.3rem;
     font-weight: bold;
     margin-bottom: 0.5rem;
     color: var(--dark-color);
 }
-.restaurant-cuisine{
+.post-caption{
     color: var(--gray);
     margin-bottom: 1rem;
 }
-.footer-details{
+.post-footer{
     display:flex;
     justify-content:space-between;
     align-items:center;
+    padding-top: 1rem;
 }
-.rating{
-    background: var(--success);
-    color: var(--white);
-    border-radius: var(--border-radius);
-    font-size: 0.9rem;
-    padding:0.3rem 0.7rem;
-    display:inline-block;
+.likes{
+    color: blue;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
 }
-.delivery-timing{
-    color: var(--gray);
-    font-size: 0.9rem;
+.likes:hover{
+    color: red;
+    transform: scale(1.05);
 }
-.menu{
-    padding: 4rem 0;
+.comments{
+    color: blue;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.comments:hover{
+    color: green;
+    transform: scale(1.05);
+}
+
+.friends{
+    padding: 2rem 0 4rem;
     background: var(--white);
 }
-.grid-menu{
+.grid-friends{
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(300px,1fr));
     gap: 2rem;
 }
-.menu-card{
+.friend-card{
     background: var(--white);
-    border-radius: var(--border-radius);
-    overflow: hidden;
+    border-radius: 10px;
     box-shadow: var(--shadow);
     transition: 0.3s;
+    text-align: center;
+    padding: 2rem 1rem;
 }
-.menu-card:hover{
+.friend-card:hover{
     transform: translateY(-8px);
     box-shadow: 0 10px 25px rgb(65, 63, 63);
 }
-.menu-img img{
-    width: 100%;
-    height: 300px;
+.friend-img img{
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid blue;
     object-fit: cover;
+    margin-bottom: 1rem;
 }
-.menu-info{
+.friend-info{
     padding: 1rem;
 }
-.menu-name{
+.friend-name{
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 0.5rem;
+    color: black;
 }
-.menu-desc{
+.friend-desc{
     color: var(--gray);
     font-size: 0.95rem;
     margin-bottom: 1rem;
 }
-.menu-footer{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.price{
-    color: var(--primary-color);
-    font-size: 1.1rem;
-    font-weight: bold;
-}
+
 .button{
-    background: var(--primary-color);
+    background: blue;
     color: var(--white);
     border: none;
     padding: 0.55rem 1.2rem;
@@ -309,21 +308,21 @@ transition: background-color 0.3s;
     transition: 0.3s;
 }
 .button:hover{
-    background: rgb(227, 111, 16);
+    background: rgb(14, 163, 24);
     transform: scale(1.05);
 }
-.offers{
-    padding: 4rem;
+.trending{
+    padding: 2rem 0 4rem;
     background: white
     
 }
-.grid-offers{
+.grid-trending{
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
     gap: 2.5rem;
 }
-.offer-card{
-    background: linear-gradient(135deg,red,orange);
+.trend-card{
+    background: linear-gradient(135deg,rgb(101, 153, 249),aqua);
     color: white;
     text-align: center;
     padding: 2rem 1rem;
@@ -331,27 +330,20 @@ transition: background-color 0.3s;
     box-shadow: var(--shadow);
     transition: 0.3s;
 }
-.offer-card:hover{
+.trend-card:hover{
     transform: translatey(-8px);
 }
-.offer-title{
-    font-size: 1.6rem;
+.trend-title{
+    font-size: 1.4rem;
     font-weight: bold;
     margin-bottom: 0.6rem;
 }
 .offer-desc{
     margin-bottom: 1rem;
 }
-.offer-code{
-    display: inline-block;
-    background: white;
-    color: var(--primary-color);
-    padding: 0.55rem 1rem;
-    border-radius: 20px;
-    font-weight: bold;
-}
+
 .footer-section{
-    padding: 2rem 1rem;
+    padding: 5rem 0;
     background: black;
     color: white;
     padding-bottom: 3rem;
@@ -361,6 +353,11 @@ transition: background-color 0.3s;
     display: grid;
     grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
     gap: 1.5rem;
+}
+.section h3{
+    margin-bottom: 1rem;
+    color: blue;
+    font-size: 1.3rem;
 }
 .section ul li{
     margin-bottom: 0.5rem;
